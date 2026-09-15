@@ -111,33 +111,26 @@ Flags are indicators that signify the result of a previous operation (like a CMP
 ## Windows x64 Calling Convention (Task 8)
 A calling convention defines how parameters are passed to a function and how the stack is managed. Windows x64 uses the __fastcall convention.
 
-How Fastcall Works:
+How Fastcall Works:-
+1. Registers First: The first four parameters of a function are passed via specific registers, left to right: RCX, RDX, R8, and R9 (or XMM0-XMM3 for floating-point numbers).
+2. Stack Spillage: Any parameters beyond the first four are pushed onto the stack, right to left.
+3. Shadow Space: The caller must allocate 32 bytes (space for 4 parameters) on the stack, even if the function takes fewer than 4 arguments.
+4. Return Values: The result of the function is passed back to the caller via the RAX register.
 
-Registers First: The first four parameters of a function are passed via specific registers, left to right: RCX, RDX, R8, and R9 (or XMM0-XMM3 for floating-point numbers).
-
-Stack Spillage: Any parameters beyond the first four are pushed onto the stack, right to left.
-
-Shadow Space: The caller must allocate 32 bytes (space for 4 parameters) on the stack, even if the function takes fewer than 4 arguments.
-
-Return Values: The result of the function is passed back to the caller via the RAX register.
-
-Memory Layout (Task 9)
+## Memory Layout (Task 9)
 System memory is divided into specific segments to organize a program's execution:
-
-Stack: Used for fast, static data allocation (like local variables and function parameters). It operates on a Last-In, First-Out (LIFO) basis. When data is pushed, the stack grows "upward" toward lower memory addresses.
-
-Heap: Used for dynamic data allocation (where the size might not be known at compile time, like user input). The heap grows toward higher memory addresses.
-
-Program Image / .text: The section where the executable code instructions reside.
-
-.data / .bss: Sections storing initialized and uninitialized global/static variables.
+1. Stack: Used for fast, static data allocation of local variables. It is based on LIFO principle. When data is pushed, the stack grows towards lower memory addresses.
+2. Heap: Used for dynamic data allocation. The heap grows towards higher memory addresses.
+3. .text: The section where the executable code instructions reside.
+4. .data : initialized to non-zero values
+5. .bss : initialized to zero values
 
 Stack Frames
-When a function is called, a "stack frame" is created for it. This frame holds the function's local variables, the arguments passed to it, the saved Base Pointer (RBP), and the Return Address (so the CPU knows where to resume execution in the calling function once the current function finishes).
+When a function is called, a stack frame is created for it. This frame holds the function's local variables, the arguments passed to it, the saved Base Pointer (RBP), and the Return Address (so the CPU knows where to resume execution in the calling function once the current function finishes).
+
+* When extra data is passed onto the stack frame than what it was declared for, the extra data overwrites the saved RBP or the next variables in the stack frame of that function. This can be used to redirect the flow of the program and is known as buffer overflow.
 
 Endianness
-Endianness dictates how multibyte data is stored in memory.
-
-Big-Endian: The most significant byte is stored first (reads left-to-right).
-
-Little-Endian: The least significant byte is stored first (reads right-to-left). x86/x64 architectures use Little-Endian storage.
+Endianness is a method of storing data in memory.
+1. Big-Endian: Reads left-to-right.
+2. Little-Endian: Reads right-to-left. x86 uses this method.
