@@ -1,2 +1,7 @@
 Flags
 .venv
+ghidra_12.1.4_PUBLIC
+ReverseEngineering.gpr
+ReverseEngineering.lock
+ReverseEngineering.lock~
+ReverseEngineering.rep
