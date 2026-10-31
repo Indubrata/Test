@@ -1,0 +1,4 @@
+{
+  "/page": "app/page.js",
+  "/api/notes/read/route": "app/api/notes/read/route.js"
+}
